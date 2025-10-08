@@ -14,14 +14,21 @@ export async function POST(req: Request) {
     response.headers.append("Access-Control-Allow-Headers", "Content-Type");
 
     return response;
-  } catch (error: any) {
+  } catch (error: unknown) {
+    // Narrow unknown to Error safely
+    const message =
+      error instanceof Error ? error.message : "Something went wrong";
+
     const response = NextResponse.json(
-      { success: false, message: error.message },
+      { success: false, message },
       { status: 400 }
     );
+
+    // Enable CORS for mobile apps
     response.headers.append("Access-Control-Allow-Origin", "*");
     response.headers.append("Access-Control-Allow-Methods", "POST, OPTIONS");
     response.headers.append("Access-Control-Allow-Headers", "Content-Type");
+
     return response;
   }
 }
